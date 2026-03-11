@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- TITLE -->
+    <title>ResearchBarn — Reliable Research Data for Students in Days</title>
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="We help undergraduate, masters, and PhD students collect research data for surveys, questionnaires, and content analysis. Get clean datasets in 3–5 days."
+    />
+    <meta
+      name="keywords"
+      content="research data Nigeria, survey data collection, content analysis coding, PhD data collection, undergraduate research data, thesis data, questionnaire respondents Nigeria"
+    />
+    <meta name="author" content="ResearchBarn" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://researchbarn.com/" />
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="ResearchBarn — Reliable Research Data for Students in Days"
+    />
+    <meta
+      property="og:description"
+      content="We help undergraduate, masters, and PhD students collect research data for surveys, questionnaires, and content analysis."
+    />
+    <meta property="og:url" content="https://researchbarn.com/" />
+    <meta property="og:site_name" content="ResearchBarn" />
+    <meta property="og:image" content="https://researchbarn.com/og-image.jpg" />
+
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="ResearchBarn — Reliable Research Data for Students"
+    />
+    <meta
+      name="twitter:description"
+      content="Clean datasets for surveys, questionnaires, and content analysis. Delivered in days."
+    />
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "ResearchBarn",
+        "description": "Research data collection services for undergraduate, masters, and PhD students in Nigeria",
+        "url": "https://researchbarn.com",
+        "serviceType": [
+          "Survey Data Collection",
+          "Content Analysis",
+          "Thesis Writing Support"
+        ],
+        "areaServed": "Nigeria",
+        "priceRange": "₦20,000 – Custom"
+      }
+    </script>
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Plus+Jakarta+Sans:wght@200;300;400;600;700;800&display=swap"
+      rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="./output.css"
+
+    <!-- Custom CSS -->
+    <style>
+      /* simple fade-up animation used throughout the page */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* when mobile menu has the "open" class it should slide into view */
+      #mobileMenu.open {
+        transform: translateY(0) !important;
+      }
+
+      /* navbar style when the page is scrolled */
+      #navbar.scrolled {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      /* FAQ accordion styles */
+      .faq-item .faq-body {
+        display: none;
+        padding-top: 0.75rem;
+        color: #64748b;
+        font-size: 0.875rem;
+      }
+      .faq-item.open .faq-body {
+        display: block;
+      }
+      .faq-item .faq-icon {
+        transition: transform 0.2s ease;
+      }
+
+      /* toast notification */
+      .toast {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(100%);
+        background-color: #4f46e5;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.375rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        z-index: 1000;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* process steps layout */
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 text-primary font-sans antialiased">
+    <noscript>
+      <div class="bg-red-100 text-red-700 p-2 text-center">
+        JavaScript is required for animations and interactive features. Please
+        enable JavaScript.
+      </div>
+    </noscript>
+
+    <!-- ================================================================
+         NAVIGATION
+    ==================================================================== -->
+    <nav
+      id="navbar"
+      class="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-gray-50/80 backdrop-blur-md transition-shadow duration-200"
+      role="navigation"
+      aria-label="Main navigation"
+    >
+      <div
+        class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+      >
+        <!-- Logo -->
+        <a
+          href="#"
+          class="text-lg font-extrabold tracking-tightest text-primary no-underline"
+          aria-label="ResearchBarn Home"
+        >
+          ResearchBarn
+        </a>
+
+        <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0" role="navigation">
+          <li>
+            <a href="#services" class="text-sm font-semibold text-primary hover:text-accent transition">
+              Services
+            </a>
+          </li>
+          <li>
+            <a href="#pricing" class="text-sm font-semibold text-primary hover:text-accent transition">
+              Pricing
+            </a>
+          </li>
+          <li>
+            <a href="#writing" class="text-sm font-semibold text-primary hover:text-accent transition">
+              Writing Support
+            </a>
+          </li>
+          <li>
+            <a href="#process" class="text-sm font-semibold text-primary hover:text-accent transition">
+              Process
+            </a>
+          </li>
+          <li>
+            <a href="#faq" class="text-sm font-semibold text-primary hover:text-accent transition">
+              FAQ
+            </a>
+          </li>
+        </ul>
+
+        <!-- Desktop CTA -->
+        <a
+          href="#request"
+          class="hidden md:inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-dark transition"
+        >
+          Request Data
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          class="md:hidden flex flex-col gap-1 p-1"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span class="block h-0.5 w-5 bg-primary"></span>
+          <span class="block h-0.5 w-5 bg-primary"></span>
+          <span class="block h-0.5 w-5 bg-primary"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div
+      id="mobileMenu"
+      class="fixed inset-x-0 top-16 z-40 hidden border-b border-slate-200 bg-gray-50 px-6 py-4"
+      role="menubar"
+      aria-label="Mobile navigation"
+    >
+      <a href="#services" class="block py-2 text-sm font-semibold text-primary hover:text-accent transition">Services</a>
+      <a href="#pricing" class="block py-2 text-sm font-semibold text-primary hover:text-accent transition">Pricing</a>
+      <a href="#writing" class="block py-2 text-sm font-semibold text-primary hover:text-accent transition">Writing Support</a>
+      <a href="#process" class="block py-2 text-sm font-semibold text-primary hover:text-accent transition">Process</a>
+      <a href="#faq" class="block py-2 text-sm font-semibold text-primary hover:text-accent transition">FAQ</a>
+      <a href="#request" class="block mt-4 py-2 px-4 rounded-lg bg-accent text-white font-semibold text-center hover:bg-accent-dark transition">Request Data</a>
+    </div>
+
+    <!-- ================================================================
+         HERO SECTION
+    ==================================================================== -->
+    <main>
+      <section class="px-6 pb-24 pt-40 text-center">
+        <div class="mx-auto max-w-3xl">
+          <div
+            class="mb-7 inline-flex items-center gap-2 rounded-full bg-accent-light px-3 py-1.5 text-xs font-bold text-accent"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            Trusted by 500+ students across Nigeria
+          </div>
+
+          <h1
+            class="mb-6 text-5xl font-black leading-none tracking-tightest text-primary md:text-6xl"
+          >
+            Get Reliable Data for Your <br />
+            <span class="text-accent">Research in Days</span>
+          </h1>
+
+          <p
+            class="mx-auto mb-10 max-w-xl text-lg font-normal leading-relaxed text-muted md:text-xl"
+          >
+            We help undergraduate, masters, and PhD students collect research
+            data for surveys, questionnaires, and content analysis — delivered
+            clean and ready for analysis.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <a
+              href="#request"
+              class="inline-flex items-center rounded-xl bg-accent px-7 py-3.5 text-[0.9375rem] font-semibold text-white hover:bg-accent-dark transition"
+            >
+              Get Started Now
+            </a>
+            <a
+              href="#faq"
+              class="inline-flex items-center rounded-xl border-2 border-primary px-7 py-3.5 text-[0.9375rem] font-semibold text-primary hover:bg-primary hover:text-white transition"
+            >
+              Learn More
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOCIAL PROOF SECTION -->
+      <section class="px-6 py-12">
+        <div class="mx-auto max-w-6xl flex flex-wrap justify-center gap-10 border-t border-slate-200 pt-10"
+          >
+            <div class="text-center">
+              <div class="text-3xl font-black text-primary">500+</div>
+              <div class="mt-1 text-sm text-muted">Students Served</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-black text-primary">3–5</div>
+              <div class="mt-1 text-sm text-muted">Day Delivery</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-black text-primary">100%</div>
+              <div class="mt-1 text-sm text-muted">Clean Datasets</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-black text-primary">4.9★</div>
+              <div class="mt-1 text-sm text-muted">Student Rating</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SERVICES SECTION
+      ==================================================================== -->
+      <section id="services" class="px-6 py-24">
+        <div class="mx-auto max-w-6xl">
+          <div data-animate>
+            <span
+              class="mb-3.5 inline-block text-xs font-bold uppercase tracking-[0.1em] text-accent"
+              >What We Do</span
+            >
+            <h2
+              class="mb-4 text-4xl font-black leading-tight text-primary md:text-5xl"
+            >
+              Research Data Services Built <br />for Serious Students
+            </h2>
+            <p class="max-w-lg text-lg leading-relaxed text-muted">
+              We specialize in core research data services — each delivered with
+              academic rigour and precision.
+            </p>
+          </div>
+
+          <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2" data-stagger>
+            <!-- CARD 1 -->
+            <article
+              data-animate
+              class="group rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:shadow-xl"
+            >
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                📊
+              </div>
+              <h3 class="mb-2 text-lg font-bold text-primary">
+                Content Analysis
+              </h3>
+              <p class="text-sm leading-relaxed text-muted">
+                Coding media content, news articles, social media posts and
+                organizing research datasets with structured codebooks that meet
+                academic standards.
+              </p>
+            </article>
+
+            <!-- CARD 2 -->
+            <article
+              data-animate
+              class="group rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:shadow-xl"
+            >
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                📋
+              </div>
+              <h3 class="mb-2 text-lg font-bold text-primary">
+                Survey / Questionnaire Data Collection
+              </h3>
+              <p class="text-sm leading-relaxed text-muted">
+                We recruit respondents and deliver clean, validated datasets
+                ready for statistical analysis in SPSS, Excel, or any software
+                of your choice.
+              </p>
+            </article>
+
+            <!-- CARD 3 -->
+            <article
+              data-animate
+              class="group rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:shadow-xl"
+            >
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                🔬
+              </div>
+              <h3 class="mb-2 text-lg font-bold text-primary">
+                Mixed Method Research
+              </h3>
+              <p class="text-sm leading-relaxed text-muted">
+                Combining qualitative and quantitative approaches for
+                comprehensive, rigorous research that meets the demands of
+                advanced academic study.
+              </p>
+            </article>
+
+            <!-- CARD 4 -->
+            <article
+              data-animate
+              class="group rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:shadow-xl"
+            >
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                🎓
+              </div>
+              <h3 class="mb-2 text-lg font-bold text-primary">
+                Thesis & Writing Support
+              </h3>
+              <p class="text-sm leading-relaxed text-muted">
+                From topic selection through final structuring, we provide
+                expert guidance on every chapter of your thesis or dissertation
+                project.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PRICING SECTION
+      ==================================================================== -->
+      <section id="pricing" class="bg-primary px-6 py-24">
+        <div class="mx-auto max-w-6xl">
+          <div data-animate>
+            <span
+              class="mb-3.5 inline-block text-xs font-bold uppercase tracking-widest text-indigo-300"
+              >Transparent Pricing</span
+            >
+            <h2 class="text-4xl font-black text-white md:text-5xl">
+              Simple, Student-Friendly Pricing
+            </h2>
+            <p class="max-w-lg text-lg leading-relaxed text-slate-400">
+              No hidden fees. Pay for exactly what you need. All packages
+              include data cleaning.
+            </p>
+          </div>
+
+          <div
+            class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            data-stagger
+          >
+            <!-- CARD 1 -->
+            <article
+              data-animate
+              class="rounded-2xl border border-dark-border bg-dark-surface p-7 transition hover:-translate-y-1 hover:border-accent"
+            >
+              <div class="mb-1 text-xs font-bold uppercase text-indigo-300">
+                Undergraduate
+              </div>
+              <div class="mb-2 text-xl font-extrabold text-white">
+                Content Analysis
+              </div>
+              <div class="text-4xl font-black text-white">₦20,000</div>
+              <div class="mb-5 mt-1 text-xs text-dark-muted">
+                One-time payment
+              </div>
+
+              <hr class="mb-5 border-dark-border" />
+
+              <div class="mb-3 text-xs font-bold uppercase text-dark-muted">
+                Includes
+              </div>
+              <ul class="mb-6 space-y-2 text-sm text-slate-300">
+                <li>✓ Up to 100 coded units</li>
+                <li>✓ Clean, organized dataset</li>
+                <li>✓ 3–5 day delivery</li>
+                <li>✓ Codebook documentation</li>
+              </ul>
+
+              #requestGet Started</a
+              >
+            </article>
+
+            <!-- CARD 2 -->
+            <article
+              data-animate
+              class="relative rounded-2xl border border-accent bg-dark-surface p-7 transition hover:-translate-y-1"
+            >
+              <div
+                class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3.5 py-0.5 text-[0.6875rem] font-bold uppercase text-white"
+              >
+                Most Popular
+              </div>
+
+              <div class="mb-1 text-xs font-bold uppercase text-indigo-300">
+                Undergraduate
+              </div>
+              <div class="mb-2 text-xl font-extrabold text-white">
+                Respondent Data
+              </div>
+              <div class="text-4xl font-black text-white">₦40,000</div>
+              <div class="mb-5 mt-1 text-xs text-dark-muted">
+                One-time payment
+              </div>
+
+              <hr class="mb-5 border-dark-border" />
+
+              <div class="mb-3 text-xs font-bold uppercase text-dark-muted">
+                Includes
+              </div>
+              <ul class="mb-6 space-y-2 text-sm text-slate-300">
+                <li>✓ Up to 100 respondents</li>
+                <li>✓ Data cleaning included</li>
+                <li>✓ Excel / SPSS dataset</li>
+                <li>✓ Reliability check</li>
+              </ul>
+
+              #requestGet Started</a
+              >
+            </article>
+
+            <!-- CARD 3 -->
+            <article
+              data-animate
+              class="rounded-2xl border border-dark-border bg-dark-surface p-7 transition hover:-translate-y-1 hover:border-accent"
+            >
+              <div class="mb-1 text-xs font-bold uppercase text-indigo-300">
+                Masters / PGD
+              </div>
+              <div class="mb-2 text-xl font-extrabold text-white">
+                Graduate Research
+              </div>
+              <div class="text-3xl font-black text-white">₦50k–₦200k</div>
+              <div class="mb-5 mt-1 text-xs text-dark-muted">
+                Based on scope & sample size
+              </div>
+
+              <hr class="mb-5 border-dark-border" />
+
+              <div class="mb-3 text-xs font-bold uppercase text-dark-muted">
+                Includes
+              </div>
+              <ul class="mb-6 space-y-2 text-sm text-slate-300">
+                <li>✓ Large sample surveys</li>
+                <li>✓ Advanced content coding</li>
+                <li>✓ Research documentation</li>
+                <li>✓ Priority delivery</li>
+              </ul>
+
+              <a
+                href="#request"
+                class="mt-auto inline-flex items-center rounded-lg border border-dark-border px-4 py-2.5 text-sm font-semibold text-indigo-300 hover:border-accent bg-dark-surface p-7 transition hover:-translate-y-1 "
+            >
+              <div class="mb-1 text-xs font-bold uppercase text-indigo-300">
+                PhD Research
+              </div>
+              <div class="mb-2 text-xl font-extrabold text-white">
+                Doctoral Support
+              </div>
+              <div class="text-4xl font-black text-white">Custom</div>
+              <div class="mb-5 mt-1 text-xs text-dark-muted">
+                Tailored to your research
+              </div>
+
+              <hr class="mb-5 border-dark-border" />
+
+              <div class="mb-3 text-xs font-bold uppercase text-dark-muted">
+                Includes
+              </div>
+              <ul class="mb-6 space-y-2 text-sm text-slate-300">
+                <li>✓ Large, complex datasets</li>
+                <li>✓ Research assistant support</li>
+                <li>✓ Advanced analysis prep</li>
+                <li>✓ Dedicated coordinator</li>
+              </ul>
+
+              <a
+                href="#request"
+                class="mt-auto inline-flex items-center rounded-lg border border-dark-border px-4 py-2.5 text-sm font-semibold text-indigo-============
+           WRITING SUPPORT SECTION
+      ==================================================================== -->
+    <!-- ================================================================
+           WRITING SUPPORT SECTION
+      ==================================================================== -->
+      <section
+        id="writing"
+        class="bg-gray-50 px-6 py-24"
+        aria-labelledby="writing-heading"
+      >
+        <div class="mx-auto max-w-6xl">
+          <div data-animate>
+            <span
+              class="mb-3.5 inline-block text-xs font-bold uppercase tracking-[0.1em] text-accent"
+              >Writing Support</span
+            >
+            <h2
+              id="writing-heading"
+              class="mb-4 text-4xl font-black leading-tight text-primary md:text-5xl"
+            >
+              Expert Thesis & Dissertation <br />Writing Support
+            </h2>
+            <p class="max-w-lg text-lg leading-relaxed text-muted">
+              From the first idea to the final chapter — we guide you through
+              every stage of your academic writing journey.
+            </p>
+          </div>
+
+          <div class="mt-14 grid grid-cols-1 gap-16 md:grid-cols-2">
+            <!-- Steps list -->
+            <div class="flex flex-col gap-1" data-stagger>
+              <div
+                data-animate
+                class="flex items-center gap-3.5 rounded-xl px-5 py-4 hover:bg-accent-light"
+              >
+                <div
+                  class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-xs font-extrabold text-white"
+                >
+                  1
+                </div>
+                <span class="text-sm font-semibold text-primary"
+                  >Topic Selection & Research Problem</span
+                >
+              </div>
+
+              <div
+                data-animate
+                class="flex items-center gap-3.5 rounded-xl px-5 py-4 hover:bg-accent-light"
+              >
+                <div
+                  class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-xs font-extrabold text-white"
+                >
+                  2
+                </div>
+                <span class="text-sm font-semibold text-primary"
+                  >Chapter 1 — Introduction & Background</span
+                >
+              </div>
+
+              <div
+                data-animate
+                class="flex items-center gap-3.5 rounded-xl px-5 py-4 hover:bg-accent-light"
+              >
+                <div
+                  class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-xs font-extrabold text-white"
+                >
+                  3
+                </div>
+                <span class="text-sm font-semibold text-primary"
+                  >Literature Review</span
+                >
+              </div>
+
+              <div
+                data-animate
+                class="flex items-center gap-3.5 rounded-xl px-5 py-4 hover:bg-accent-light"
+              >
+                <div
+                  class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-xs font-extrabold text-white"
+                >
+                  4
+                </div>
+                <span class="text-sm font-semibold text-primary"
+                  >Methodology & Research Design</span
+                >
+              </div>
+
+              <div
+                data-animate
+                class="flex items-center gap-3.5 rounded-xl px-5 py-4 hover:bg-accent-light"
+              >
+                <div
+                  class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-xs font-extrabold text-white"
+                >
+                  5
+                </div>
+                <span class="text-sm font-semibold text-primary"
+                  >Data Analysis & Presentation</span
+                >
+              </div>
+
+              <div
+                data-animate
+                class="flex items-center gap-3.5 rounded-xl px-5 py-4 hover:bg-accent-light"
+              >
+                <div
+                  class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-xs font-extrabold text-white"
+                >
+                  6
+                </div>
+                <span class="text-sm font-semibold text-primary"
+                  >Final Thesis Structuring & Editing</span
+                >
+              </div>
+            </div>
+
+            <!-- CTA card -->
+            <div data-animate class="md:sticky md:top-20">
+              <div class="rounded-2xl border border-slate-200 bg-white p-9">
+                <h3
+                  class="mb-3 text-2xl font-extrabold tracking-tight text-primary"
+                >
+                  Need help with your thesis?
+                </h3>
+                <p class="mb-6 text-sm leading-relaxed text-muted">
+                  Our academic writers have supported over 200 students in
+                  completing their research projects on time. Whether you're
+                  just starting out or stuck in the middle, we can help.
+                </p>
+                <a
+                  href="#request"
+                  class="flex w-full items-center justify-center rounded-lg bg-accent px-5 py-3.5 text-sm font-semibold text-whitein 24 hours. No commitment required.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PROCESS SECTION
+      ==================================================================== -->
+      <section
+        id="process"
+        class="bg-accent-light px-6 py-24"
+        aria-labelledby="process-heading"
+      >
+        <div class="mx-auto max-w-6xl">
+          <div data-animate class="text-center">
+            <span
+              class="mb-3.5 inline-block text-xs font-bold uppercase tracking-[0.1em] text-accent"
+              >How It Works</span
+            >
+            <h2
+              id="process-heading"
+              class="mb-4 text-4xl font-black leading-tight text-primary md:text-5xl"
+            >
+              From Request to Dataset <br />in Four Simple Steps
+            </h2>
+            <p class="mx-auto max-w-lg text-lg leading-relaxed text-muted">
+              No complicated onboarding. Just a clear, streamlined process
+              designed for busy students.
+            </p>
+          </div>
+
+          <div
+            id="processSteps"
+            class="relative mt-14 grid grid-cols-2 gap-y-10 gap-x-4 md:grid-cols-4 md:gap-0"
+            data-stagger
+          >
+            <!-- Step 1 -->
+            <div data-animate class="flex flex-col items-center text-center">
+              <div
+                class="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-lg font-extrabold text-white shadow-lg"
+              >
+                1
+              </div>
+              <h4 class="mb-1.5 text-sm font-bold text-primary">
+                Submit Research Details
+              </h4>
+              <p class="text-xs leading-relaxed text-muted">
+                Fill out our request form with your topic, method, level, and
+                timeline.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div data-animate class="flex flex-col items-center text-center">
+              <div
+                class="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-lg font-extrabold text-white shadow-lg"
+              >
+                2
+              </div>
+              <h4 class="mb-1.5 text-sm font-bold text-primary">
+                Receive Quote & Timeline
+              </h4>
+              <p class="text-xs leading-relaxed text-muted">
+                We review your request and send a clear quote within 12 hours.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div data-animate class="flex flex-col items-center text-center">
+              <div
+                class="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-lg font-extrabold text-white shadow-lg"
+              >
+                3
+              </div>
+              <h4 class="mb-1.5 text-sm font-bold text-primary">
+                Data Collection Begins
+              </h4>
+              <p class="text-xs leading-relaxed text-muted">
+                Our team starts collecting, coding, or recruiting — keeping you
+                updated.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div data-animate class="flex flex-col items-center text-center">
+              <div
+                class="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-lg font-extrabold text-white shadow-lg"
+              >
+                4
+              </div>
+              <h4 class="mb-1.5 text-sm font-bold text-primary">
+                Dataset Delivered
+              </h4>
+              <p class="text-xs leading-relaxed text-muted">
+                Receive your clean, analysis-ready dataset by your agreed
+                deadline.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           REQUEST FORM
+      ==================================================================== -->
+      <section
+        id="request"
+        class="border-y border-slate-200 bg-white px-6 py-24"
+        aria-labelledby="form-heading"
+      >
+        <div class="mx-auto max-w-6xl">
+          <div data-animate class="text-center">
+            <span
+              class="mb-3.5 inline-block text-xs font-bold uppercase tracking-[0.1em] text-accent"
+              >Get Started</span
+            >
+            <h2
+              id="form-heading"
+              class="mb-4 text-4xl font-black leading-tight text-primary md:text-5xl"
+            >
+              Submit Your Research Request
+            </h2>
+            <p class="mx-auto max-w-lg text-lg leading-relaxed text-muted">
+              Tell us about your research and we'll get back to you within 24
+              hours with a quote and timeline.
+            </p>
+          </div>
+
+          <div
+            data-animate
+            class="mx-auto mt-14 max-w-3xl rounded-2xl border border-slate-200 bg-gray-50 p-8 md:p-10"
+          >
+            <form id="researchForm" novalidate>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <!-- Full Name -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="fullName" class="text-xs font-semibold text-primary"
+                    >Full Name <span class="text-accent">*</span></label
+                  >
+                  <input
+                    id="fullName"
+                    name="fullName"
+                    type="text"
+                    required
+                    placeholder="e.g. Adaeze Okafor"
+                    class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <!-- Email -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="email" class="text-xs font-semibold text-primary"
+                    >Email Address <span class="text-accent">*</span></label
+                  >
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@university.edu.ng"
+                    class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <!-- Phone -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="phone" class="text-xs font-semibold text-primary"
+                    >Phone Number <span class="text-accent">*</span></label
+                  >
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    placeholder="+234 8XX XXX XXXX"
+                    class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <!-- University -->
+                <div class="flex flex-col gap-1.5">
+                  <label
+                    for="university"
+                    class="text-xs font-semibold text-primary"
+                    >University / Institution <span class="text-accent">*</span>
+                  </label>
+                  <input
+                    id="university"
+                    name="university"
+                    required
+                    placeholder="e.g. University of Lagos"
+                    class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <!-- Level -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="level" class="text-xs font-semibold text-primary"
+                    >Level of Study <span class="text-accent">*</span></label
+                  >
+                  <select
+                    id="level"
+                    name="level"
+                    required
+                    class="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+                  >
+                    <option value="" disabled selected>Select your level</option>
+                    <option value="undergraduate">Undergraduate</option>
+                    <option value="pgd">PGD</option>
+                    <option value="masters">Masters</option>
+                    <option value="phd">PhD</option>
+                  </select>
+                </div>
+
+                <!-- Method -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="method" class="text-xs font-semibold text-primary"
+                    >Research Method <span class="text-accent">*</span></label
+                  >
+                  <select
+                    id="method"
+                    name="method"
+                    required
+                    class="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+                  >
+                    <option value="" disabled selected>Select a method</option>
+                    <option value="content-analysis">Content Analysis</option>
+                    <option value="survey">Survey / Questionnaire</option>
+                    <option value="mixed">Mixed Method</option>
+                  </select>
+                </div>
+
+                <!-- Topic (full width) -->
+                <div class="flex flex-col gap-1.5 sm:col-span-2">
+                  <label for="topic" class="text-xs font-semibold text-primary"
+                    >Research Topic <span class="text-accent">*</span></label
+                  >
+                  <input
+                    id="topic"
+                    name="topic"
+                    required
+                    placeholder="e.g. Framing of climate change in Nigerian newspapers"
+                    class="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <!-- Sample size -->
+                <div class="flex flex-col gap-1.5">
+                  <label
+                    for="sampleSize"
+                    class="text-xs font-semibold text-primary"
+                    >Sample Size / Units</label
+                  >
+                  <input
+                    id="sampleSize"
+                    name="sampleSize"
+                    type="number"
+                    min="1"
+                    placeholder="e.g. 100"
+                    class="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <!-- Deadline -->
+                <div class="flex flex-col gap-1.5">
+                  <label
+                    for="deadline"
+                    class="text-xs font-semibold text-primary"
+                    >Your Deadline <span class="text-accent">*</span></label
+                  >
+                  <input
+                    id="deadline"
+                    name="deadline"
+                    type="date"
+                    required
+                    class="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <!-- Additional Instructions -->
+                <div class="flex flex-col gap-1.5 sm:col-span-2">
+                  <label
+                    for="instructions"
+                    class="text-xs font-semibold text-primary"
+                    >Additional Instructions</label
+                  >
+                  <textarea
+                    id="instructions"
+                    name="instructions"
+                    rows="4"
+                    placeholder="Any specific requirements, instruments, target population, or questions for us..."
+                    class="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm resize-y"
+                  ></textarea>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="mt-6 w-full rounded-lg bg-accent py-3.5 text-base font-semibold text-white hover:bg-accent-dark"
+              >
+                Submit Research Request →
+              </button>
+
+              <p class="mt-3 text-center text-xs text-muted">
+                We respond within 24 hours. Your information is kept strictly
+                confidential.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           FAQ SECTION
+      ==================================================================== -->
+      <section
+        id="faq"
+        class="bg-gray-50 px-6 py-24"
+        aria-labelledby="faq-heading"
+      >
+        <div class="mx-auto max-w-6xl">
+          <div data-animate class="text-center">
+            <span
+              class="mb-3.5 inline-block text-xs font-bold uppercase tracking-[0.1em] text-accent"
+              >FAQ</span
+            >
+            <h2
+              id="faq-heading"
+              class="mb-4 text-4xl font-black leading-tight text-primary md:text-5xl"
+            >
+              Frequently Asked Questions
+            </h2>
+            <p class="mx-auto max-w-lg text-lg leading-relaxed text-muted">
+              Everything you need to know before placing your request.
+            </p>
+          </div>
+
+          <div class="mx-auto mt-12 max-w-2xl">
+            <!-- FAQ ITEM 1 -->
+            <div class="faq-item border-b border-slate-200 py-5" data-faq>
+              <button
+                class="flex w-full items-center justify-between text-left"
+                aria-expanded="false"
+              >
+                <h4 class="text-base font-semibold text-primary">
+                  How long does it take to get my dataset?
+                </h4>
+                <span
+                  class="faq-icon flex h-6 w-6 items-center justify-center rounded-md bg-accent-light text-accent"
+                  >+</span
+                >
+              </button>
+              <div
+                class="faq-body overflow-hidden"
+                style="
+                  max-height: 0;
+                  transition: max-height 0.35s ease, padding-top 0.2s;
+                "
+              >
+                <p class="pt-3.5 text-sm text-muted">
+                  For undergraduate content analysis, delivery is typically 3–5
+                  business days. Survey data collection for 100 respondents
+                  usually takes 5–7 days depending on your target population.
+                  Masters and PhD projects are quoted with custom timelines.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ ITEM 2 -->
+            <div class="faq-item border-b border-slate-200 py-5" data-faq>
+              <button
+                class="flex w-full items-center justify-between text-left"
+                aria-expanded="false"
+              >
+                <h4 class="text-base font-semibold text-primary">
+                  Will my dataset be ready for SPSS or Excel analysis?
+                </h4>
+                <span
+                  class="faq-icon flex h-6 w-6 items-center justify-center rounded-md bg-accent-light text-accent"
+                  >+</span
+                >
+              </button>
+              <div
+                class="faq-body overflow-hidden"
+                style="
+                  max-height: 0;
+                  transition: max-height 0.35s ease, padding-top 0.2s;
+                "
+              >
+                <p class="pt-3.5 text-sm text-muted">
+                  Yes. All our datasets are delivered clean and properly labeled.
+                  For survey data, we provide coded Excel sheets and SPSS-ready
+                  files. For content analysis, you receive a structured
+                  spreadsheet with your coding units and categories.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ ITEM 3 -->
+            <div class="faq-item border-b border-slate-200 py-5" data-faq>
+              <button
+                class="flex w-full items-center justify-between text-left"
+                aria-expanded="false"
+              >
+                <h4 class="text-base font-semibold text-primary">
+                  How do you recruit respondents for surveys?
+                </h4>
+                <span
+                  class="faq-icon flex h-6 w-6 items-center justify-center rounded-md bg-accent-light text-accent"
+                  >+</span
+                >
+              </button>
+              <div
+                class="faq-body overflow-hidden"
+                style="
+                  max-height: 0;
+                  transition: max-height 0.35s ease, padding-top 0.2s;
+                "
+              >
+                <p class="pt-3.5 text-sm text-muted">
+                  We use a combination of panelists, targeted ads, and
+                  demographic filtering to ensure the right respondents are
+                  included in your dataset.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ ITEM 4 -->
+            <div class="faq-item border-b border-slate-200 py-5" data-faq>
+              <button
+                class="flex w-full items-center justify-between text-left"
+                aria-expanded="false"
+              >
+                <h4 class="text-base font-semibold text-primary">
+                  Is this ethical? Will my supervisor accept the data?
+                </h4>
+                <span
+                  class="faq-icon flex h-6 w-6 items-center justify-center rounded-md bg-accent-light text-accent"
+                  >+</span
+                >
+              </button>
+              <div
+                class="faq-body overflow-hidden"
+                style="
+                  max-height: 0;
+                  transition: max-height 0.35s ease, padding-top 0.2s;
+                "
+              >
+                <p class="pt-3.5 text-sm text-muted">
+                  Yes — we follow transparent research protocols and provide full
+                  documentation you can reference in your thesis.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ ITEM 5 -->
+            <div class="faq-item border-b border-slate-200 py-5" data-faq>
+              <button
+                class="flex w-full items-center justify-between text-left"
+                aria-expanded="false"
+              >
+                <h4 class="text-base font-semibold text-primary">
+                  Do I need to provide my instrument?
+                </h4>
+                <span
+                  class="faq-icon flex h-6 w-6 items-center justify-center rounded-md bg-accent-light text-accent"
+                  >+</span
+                >
+              </button>
+              <div
+                class="faq-body overflow-hidden"
+                style="
+                  max-height: 0;
+                  transition: max-height 0.35s ease, padding-top 0.2s;
+                "
+              >
+                <p class="pt-3.5 text-sm text-muted">
+                  If you already have a validated instrument, please share it.
+                  Otherwise, our writing support team can build one for you.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ ITEM 6 -->
+            <div class="faq-item border-b border-slate-200 py-5" data-faq>
+              <button
+                class="flex w-full items-center justify-between text-left"
+                aria-expanded="false"
+              >
+                <h4 class="text-base font-semibold text-primary">
+                  What payment methods do you accept?
+                </h4>
+                <span
+                  class="faq-icon flex h-6 w-6 items-center justify-center rounded-md bg-accent-light text-accent"
+                  >+</span
+                >
+              </button>
+              <div
+                class="faq-body overflow-hidden"
+                style="
+                  max-height: 0;
+                  transition: max-height 0.35s ease, padding-top 0.2s;
+                "
+              >
+                <p class="pt-3.5 text-sm text-muted">
+                  We accept bank transfers, Opay, and mobile wallets. Payment
+                  details are shared after confirming your quote.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ ITEM 7 -->
+            <div class="faq-item py-5" data-faq>
+              <button
+                class="flex w-full items-center justify-between text-left"
+                aria-expanded="false"
+              >
+                <h4 class="text-base font-semibold text-primary">
+                  What if I need revisions or more data?
+                </h4>
+                <span
+                  class="faq-icon flex h-6 w-6 items-center justify-center rounded-md bg-accent-light text-accent"
+                  >+</span
+                >
+              </button>
+
+              <div
+                class="faq-body overflow-hidden"
+                style="
+                  max-height: 0;
+                  transition: max-height 0.35s ease, padding-top 0.2s;
+                "
+              >
+                <p class="pt-3.5 text-sm text-muted">
+                  We provide one free revision within 5 days. Additional data can
+                  be collected at a prorated cost.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           FOOTER
+      ==================================================================== -->
+      <footer class="bg-primary px-6 py-14">
+        <div class="mx-auto max-w-6xl">
+          <div
+            class="flex flex-wrap items-start justify-between gap-10 border-b border-slate-800 pb-10"
+          >
+            <div>
+              <a
+                href="#"
+                class="mb-2 block text-lg font-ex        </a>
+              <p class="text-sm text-slate-500">
+                Reliable research data for Nigerian students. <br />
+                Delivered clean. Delivered fast.
+              </p>
+            </div>
+
+            <nav class="flex flex-wrap gap-8" aria-label="Footer navigation">
+              #servicesServices</a
+              >
+              #pricingPricing</a
+              >
+              #writingWriting Support</a
+              >
+              #processProcess</a
+              >
+              #requestRequest Assistance</a
+              >
+              <a href="#faq" class="text-sm text-slate-400 hover      </div>
+
+          <div
+            class="flex flex-wrap items-center justify-between gap-4 pt-7"
+          >
+            <p class="m-0 text-xs text-slate-600">
+              © 2025 ResearchData.ng. All rights reserved.
+            </p>
+            <a
+              href="mailto:hello@researchdata.ng"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-400 hover:text-indigo-300 no-underline"
+           
+    <!-- JavaScript -->
+    <script src="./index  </body>
+</html>
