@@ -280,7 +280,7 @@
   }
 
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const required = form.querySelectorAll("[required]");
@@ -301,12 +301,39 @@
         return;
       }
 
-      showToast(
-        "✓ Request submitted! We'll contact you within 24 hours.",
-        "success",
-      );
+      // show immediate toast while we submit
+      showToast("Sending your request…", "success");
 
-      form.reset();
+      // send to Formspree
+      const data = new FormData(form);
+      let response;
+      try {
+        response = await fetch(form.action, {
+          method: form.getAttribute("method") || "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        });
+      } catch (networkErr) {
+        console.error("Network error submitting form", networkErr);
+        alert("Network error submitting the form. Please try again later.");
+        return;
+      }
+
+      if (response.ok) {
+        alert("Your request has been submitted successfully!");
+        form.reset();
+      } else {
+        let errMsg = `status ${response.status}`;
+        try {
+          const errData = await response.json();
+          console.error("Formspree error response", errData);
+          if (errData.error) errMsg = errData.error;
+          else if (errData.message) errMsg = errData.message;
+        } catch (parseErr) {
+          console.error("Failed to parse error response", parseErr);
+        }
+        alert("There was an error submitting the form: " + errMsg);
+      }
     });
   }
 
@@ -319,27 +346,4 @@
   });
 })();
 
-
-
-const form = document.getElementById("researchForm");
-
-form.addEventListener("submit", async function(e) {
-e.preventDefault();
-
-const data = new FormData(form);
-
-const response = await fetch(form.action, {
-method: form.method,
-body: data,
-headers: {
-'Accept': 'application/json'
-}
-});
-
-if (response.ok) {
-alert("Your request has been submitted successfully!");
-form.reset();
-} else {
-alert("There was an error submitting the form.");
-}
-});
+// bottom listener removed; submission is handled above
